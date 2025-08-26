@@ -32,8 +32,9 @@ class Database:
     # Menu Items Operations
     @staticmethod
     async def get_menu_items(available_only: bool = True) -> List[MenuItem]:
+        collections = get_collections()
         query = {"is_available": True} if available_only else {}
-        cursor = menu_items_collection.find(query)
+        cursor = collections['menu_items'].find(query)
         items = await cursor.to_list(1000)
         return [MenuItem(**item) for item in items]
     
