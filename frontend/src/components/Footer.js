@@ -90,6 +90,12 @@ const Footer = () => {
           <p className="text-text-subtle-dark">
             © 2025 ShuttleBites. All rights reserved. | Powered by cloud kitchen technology
           </p>
+          <Link 
+            to="/admin/login" 
+            className="text-xs text-text-subtle-dark hover:text-white transition-colors duration-200 mt-2 inline-block"
+          >
+            Admin Login
+          </Link>
         </div>
       </div>
     </footer>
