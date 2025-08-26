@@ -3,8 +3,8 @@ from typing import Optional
 import jwt
 import bcrypt
 import os
-from .database import Database
-from .models import AdminUser
+from database import Database
+from models import AdminUser
 
 # JWT Configuration
 JWT_SECRET = os.environ.get('ADMIN_JWT_SECRET', 'your-secret-key-change-in-production')
