@@ -4,19 +4,28 @@ import os
 from datetime import datetime
 from models import MenuItem, CafeInfo, Event, Order, AdminUser, Review
 
-# Database connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# Database connection - will be initialized in server.py
+client = None
+db = None
 
-# Collections
-menu_items_collection = db.menu_items
-cafe_info_collection = db.cafe_info
-events_collection = db.events
-orders_collection = db.orders
-order_items_collection = db.order_items
-admin_users_collection = db.admin_users
-reviews_collection = db.reviews
+def init_database():
+    """Initialize database connection"""
+    global client, db
+    mongo_url = os.environ['MONGO_URL']
+    client = AsyncIOMotorClient(mongo_url)
+    db = client[os.environ['DB_NAME']]
+    
+def get_collections():
+    """Get database collections"""
+    return {
+        'menu_items': db.menu_items,
+        'cafe_info': db.cafe_info,
+        'events': db.events,
+        'orders': db.orders,
+        'order_items': db.order_items,
+        'admin_users': db.admin_users,
+        'reviews': db.reviews
+    }
 
 class Database:
     
