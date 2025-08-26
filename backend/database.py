@@ -2,7 +2,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from typing import List, Optional
 import os
 from datetime import datetime
-from .models import MenuItem, CafeInfo, Event, Order, AdminUser, Review
+from models import MenuItem, CafeInfo, Event, Order, AdminUser, Review
 
 # Database connection
 mongo_url = os.environ['MONGO_URL']
