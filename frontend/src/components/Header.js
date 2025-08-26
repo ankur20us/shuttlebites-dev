@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ShoppingCart, Menu, X } from "lucide-react";
+import { ShoppingCart, Menu, X, Settings } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useAdmin } from "../context/AdminContext";
 import CartSidebar from "./CartSidebar";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { getCartItemsCount, toggleCart } = useCart();
+  const { isAuthenticated: isAdminAuthenticated } = useAdmin();
   const location = useLocation();
 
   const navigation = [
@@ -48,8 +50,19 @@ const Header = () => {
               ))}
             </nav>
 
-            {/* Cart and Mobile Menu */}
+            {/* Cart, Admin, and Mobile Menu */}
             <div className="flex items-center space-x-4">
+              {/* Admin Link (only show if authenticated as admin) */}
+              {isAdminAuthenticated && (
+                <Link
+                  to="/admin"
+                  className="hidden md:flex items-center space-x-1 px-3 py-1 bg-accent-ui-accent text-white rounded-md text-sm hover:bg-opacity-90 transition-colors duration-200"
+                >
+                  <Settings size={16} />
+                  <span>Admin</span>
+                </Link>
+              )}
+              
               {/* Cart Button */}
               <button
                 onClick={toggleCart}
@@ -91,6 +104,17 @@ const Header = () => {
                     {item.name}
                   </Link>
                 ))}
+                {/* Admin link in mobile menu */}
+                {isAdminAuthenticated && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center space-x-1 text-sm font-medium text-accent-ui-accent"
+                  >
+                    <Settings size={16} />
+                    <span>Admin Panel</span>
+                  </Link>
+                )}
               </nav>
             </div>
           )}
