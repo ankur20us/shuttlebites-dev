@@ -1,5 +1,5 @@
-from .database import Database
-from .models import MenuItem, CafeInfo, Event, Review
+from database import Database
+from models import MenuItem, CafeInfo, Event, Review
 import asyncio
 
 # Initial data setup based on mock.js
