@@ -1,14 +1,14 @@
 from fastapi import APIRouter, HTTPException, Depends, Header
 from typing import List, Optional
-from ..database import Database
-from ..models import (
+from database import Database
+from models import (
     MenuItem, MenuItemCreate, MenuItemUpdate,
     CafeInfo, CafeInfoUpdate,
     Event, EventCreate, EventUpdate,
     Order, OrderStats, Review,
     AdminLogin, AdminUser, ApiResponse
 )
-from ..auth import AuthManager
+from auth import AuthManager
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
