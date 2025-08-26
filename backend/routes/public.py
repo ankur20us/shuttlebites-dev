@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from typing import List
-from ..database import Database
-from ..models import MenuItem, CafeInfo, Event, Review, Order, OrderCreate, ApiResponse
+from database import Database
+from models import MenuItem, CafeInfo, Event, Review, Order, OrderCreate, ApiResponse
 
 router = APIRouter(prefix="/api", tags=["public"])
 
